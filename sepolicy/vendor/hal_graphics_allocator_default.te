@@ -1,5 +1,6 @@
-# El allocator de graficos de Mali lee su propiedad de configuracion.
-get_prop(hal_graphics_allocator_default, graphics_config_prop)
+allow hal_graphics_allocator_default sysfs_graphics:file rw_file_perms;
 
-# FIX: hal_graphics_allocator_default lee default_prop (denied en logs)
-allow hal_graphics_allocator_default default_prop:file { read getattr };
+# FIX-069: hal_graphics_allocator_default necesita leer default_prop
+# (persist.* properties) para inicializar el HAL de gráficos.
+# Sin esto la cámara frontal y Bluetooth no funcionan.
+allow hal_graphics_allocator_default default_prop:file r_file_perms;
