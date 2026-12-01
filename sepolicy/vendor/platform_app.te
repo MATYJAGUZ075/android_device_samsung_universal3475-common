@@ -1,4 +1,0 @@
-# FIX-069: platform_app necesita leer mediaserver_exec:s0
-# para que trigger_perfett y otras apps del sistema puedan acceder
-# a servicios de medios sin denegaciones de sepolicy.
-allow platform_app mediaserver_exec:s0 file r_file_perms;
