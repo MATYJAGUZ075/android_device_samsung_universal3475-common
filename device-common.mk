@@ -27,7 +27,7 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
-# Bluetooth â€” HAL HIDL 1.0 custom del common (enfoque Exynos7420).
+# Bluetooth ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HAL HIDL 1.0 custom del common (enfoque Exynos7420).
 # libbt-vendor no se declara en PRODUCT_PACKAGES: no es un modulo de AOSP que
 # nos sirva aqui, sino la libreria de transporte HCI real, que se instala
 # como blob vendor. El impl.3475 la abre por soname en runtime
@@ -60,9 +60,9 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl \
     android.hardware.drm@1.0-service \
     android.hardware.drm-service.clearkey
-# Flat device tree for boot image â€” FIX-027: dtbhtoolExynos retirado de
+# Flat device tree for boot image ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIX-027: dtbhtoolExynos retirado de
 # HOST_PACKAGES: su fuente (system/tools/dtbtool) fue eliminada de
-# lineage-20.0 (404 verificado) y solo se definÃ­a bajo BUILD_TINY_ANDROID.
+# lineage-20.0 (404 verificado) y solo se definÃƒÆ’Ã‚Â­a bajo BUILD_TINY_ANDROID.
 # PENDIENTE separado: portar dtbtool/prebuilt para generar dt.img en bacon
 # (BOARD_CUSTOM_BOOTIMG_MK sigue activo en BoardConfigCommon.mk).
 # GPS
@@ -72,8 +72,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gps/gps.conf:system/etc/gps.conf \
     $(LOCAL_PATH)/configs/gps/gps.xml:system/etc/gps.xml
-# Graphics â€” stack SLSI exynos5 legacy con adapters (receta 7420).
-# TODO(fase 2): validar compilaciÃ³n contra hardware/samsung_slsi actualizado.
+# Graphics ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â stack SLSI exynos5 legacy con adapters (receta 7420).
+# TODO(fase 2): validar compilaciÃƒÆ’Ã‚Â³n contra hardware/samsung_slsi actualizado.
 PRODUCT_PACKAGES += \
     libion \
     libfimg \
@@ -87,14 +87,23 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
     android.hardware.health@2.1-service
 # Keymaster 3.0 + keystore TEE (blobs mobicore intactos)
-# FIX-049: keystore.exynos7570 deshabilitado â€” libkeymaster/ver0 usa headers
+# FIX-049: keystore.exynos7570 deshabilitado ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â libkeymaster/ver0 usa headers
 # legacy de Android 6-7 inexistentes en lineage-20.0.
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
-# Lights â€” FIX-024: android.hardware.light@2.0-service.samsung NO existe en
-# hardware/samsung lineage-20 (sin dir lights). LIMITACIÃ“N: sin HAL de lights
-# hasta portar/crear uno (no crÃ­tico para boot).
+# Gatekeeper (software) — sin este HAL, gatekeeperd responde "has no HAL to
+# talk to" y SyntheticPasswordManager.createPasswordBasedSyntheticPassword()
+# falla con "Fail to enroll user password when creating SP". Como consecuencia
+# LockSettingsService no puede guardar ningun credential (PIN, patron, clave):
+# el usuario ve el aviso de "configurado" pero el bloqueo sigue en "deslizar".
+# La implementacion software de AOSP (scrypt en espacio de usuario) es
+# suficiente para este dispositivo, que no tiene TEE de gatekeeper.
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-service.software
+# Lights ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIX-024: android.hardware.light@2.0-service.samsung NO existe en
+# hardware/samsung lineage-20 (sin dir lights). LIMITACIÃƒÆ’Ã¢â‚¬Å“N: sin HAL de lights
+# hasta portar/crear uno (no crÃƒÆ’Ã‚Â­tico para boot).
 # Media
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
@@ -116,12 +125,12 @@ PRODUCT_PACKAGES += \
     mcDriverDaemon \
     libMcClient \
     libMcRegistry
-# Power â€” FIX-035: esto SÃ era crÃ­tico para boot, contra lo que decÃ­a el
+# Power ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIX-035: esto SÃƒÆ’Ã‚Â era crÃƒÆ’Ã‚Â­tico para boot, contra lo que decÃƒÆ’Ã‚Â­a el
 # comentario anterior de FIX-024.
 #
-# El manifest declaraba android.hardware.power@1.0 (HIDL) pero no habÃ­a ningÃºn
+# El manifest declaraba android.hardware.power@1.0 (HIDL) pero no habÃƒÆ’Ã‚Â­a ningÃƒÆ’Ã‚Âºn
 # HAL: power@1.0-service.exynos no existe en LOS20. Con el manifest declarando
-# el HAL y sin implementaciÃ³n, PowerManagerService.nativeInit() se quedaba
+# el HAL y sin implementaciÃƒÆ’Ã‚Â³n, PowerManagerService.nativeInit() se quedaba
 # esperando para siempre. Medido en el ANR de system_server:
 #
 #   #05 android::hardware::details::Waiter::wait(bool)
@@ -131,11 +140,11 @@ PRODUCT_PACKAGES += \
 #   at com.android.server.power.PowerManagerService.nativeInit(Native method)
 #
 # -> Watchdog WAITED_HALF -> ANR -> reinicio de zygote, en bucle. El sistema
-# nunca llegaba a boot_completed y se quedaba en la animaciÃ³n de arranque.
+# nunca llegaba a boot_completed y se quedaba en la animaciÃƒÆ’Ã‚Â³n de arranque.
 #
-# SoluciÃ³n: el HAL de power AIDL de Samsung, que sÃ­ existe en la rama lineage-20
+# SoluciÃƒÆ’Ã‚Â³n: el HAL de power AIDL de Samsung, que sÃƒÆ’Ã‚Â­ existe en la rama lineage-20
 # de hardware/samsung (aidl/power-libperfmgr). Trae su propio fragment VINTF
-# con override="true", que sustituye la declaraciÃ³n HIDL.
+# con override="true", que sustituye la declaraciÃƒÆ’Ã‚Â³n HIDL.
 # NO se anade android.hardware.power-service.samsung-libperfmgr.
 # Se descarto tras verificar que es inconstruible en A13: su Android.bp declara
 #   shared_libs: [... "libperfmgr" "pixel-power-ext-V1-ndk"]
@@ -158,14 +167,17 @@ PRODUCT_PACKAGES += \
 # provocaba el bloqueo infinito de PowerManagerService.
 # Permissions
 PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
-    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
-# Radio — rild legacy con HIDL IRadio 1.0 sobre el blob libsec-ril.so (tss310).
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
+    frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml
+# Radio Ã¢â‚¬â€ rild legacy con HIDL IRadio 1.0 sobre el blob libsec-ril.so (tss310).
 #
 # FIX-061: el bloque RIL se habia neutralizado en el port a T ("fase 5") y sin
 # el el telefono arranca sin radio: rild corre pero nadie registra
@@ -252,14 +264,14 @@ PRODUCT_PACKAGES += \
 # RT_HDR, METERING_CENTER, DYNAMIC_RANGE_CONTROL, PIXEL_FORMAT_YUV420SP_NV21,
 # EFFECT_CARTOONIZE, ...). Sin el, el blob de camara no puede resolverlas.
 # Siguen fuera libexynoscamera_shim y libui_shim: siguen sin fuente.
-# FIX-022: libstdc++ ya NO es shim propio â€” bionic/libc de lineage-20.0
+# FIX-022: libstdc++ ya NO es shim propio ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â bionic/libc de lineage-20.0
 # define cc_library "libstdc++" (vendor_available) con new.cpp,
 # __cxa_guard.cpp y __cxa_pure_virtual.cpp: cubre operadores, pure_virtual Y
 # guards que los blobs legacy necesitan (sensors/camera/sec-ril).
-# FIX-021: libhardware_legacy ya NO es shim propio â€” LineageOS lineage-20.0
+# FIX-021: libhardware_legacy ya NO es shim propio ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â LineageOS lineage-20.0
 # mantiene hardware/libhardware_legacy (cc_library_shared vendor_available+VNDK)
-# con las mismas acquire/release_wake_lock que gpsd consume (auditorÃ­a UND
-# FIX-008). El PRODUCT_PACKAGES de abajo instala ahora el mÃ³dulo upstream.
+# con las mismas acquire/release_wake_lock que gpsd consume (auditorÃƒÆ’Ã‚Â­a UND
+# FIX-008). El PRODUCT_PACKAGES de abajo instala ahora el mÃƒÆ’Ã‚Â³dulo upstream.
 # FIX-020: libhidltransport eliminada del BT HAL (fusionada en libhidlbase en R).
 # Dependencias del blob de camara.
 #
@@ -293,7 +305,7 @@ PRODUCT_COPY_FILES += \
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic
-# Wi-Fi â€” bcmdhd (driver NL80211 en kernel) + supplicant/hostapd.
+# Wi-Fi ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â bcmdhd (driver NL80211 en kernel) + supplicant/hostapd.
 # FIX-017: los modulos del HAL wifi@1.0 no viven en hardware/interfaces LOS20
 # sino en hardware/lineage/interfaces (wifi/1.0-legacy). En nuestro fork se
 # restauran aplicando patches/hardware-lineage-interfaces/*.patch (fase P1).
@@ -350,8 +362,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 #   - configstore (eliminado en A12; usar disable_configstore si hace falta)
 #   - renderscript HAL (deprecado en T)
 #   - textclassifier.bundle1
-#   - vendor.lineage.trust@1.0-service (retirado del Ã¡rbol Lineage reciente;
-#     la entrada VINTF correspondiente quedÃ³ marcada TODO en manifest.xml)
+#   - vendor.lineage.trust@1.0-service (retirado del ÃƒÆ’Ã‚Â¡rbol Lineage reciente;
+#     la entrada VINTF correspondiente quedÃƒÆ’Ã‚Â³ marcada TODO en manifest.xml)
 #   - tv.input
 #   - audio_policy.conf (formato muerto en T)
 # call Samsung LSI board support package
@@ -362,7 +374,7 @@ $(call inherit-product, vendor/samsung/universal3475-common/universal3475-common
 # Placeholder /cpefs para e2fsdroid (target_files/system.img): el dir debe
 # existir en el staging de SYSTEM para que aplique el selabel de config.fs
 # ([cpefs/] 0771 system:radio). En runtime queda tapado por el mount de la
-# particiÃ³n CPEFS (fstab.universal3475). Archivo vacÃ­o: sin contenido EFS real.
+# particiÃƒÆ’Ã‚Â³n CPEFS (fstab.universal3475). Archivo vacÃƒÆ’Ã‚Â­o: sin contenido EFS real.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/cpefs.placeholder:system/cpefs/.placeholder
 # ---------------------------------------------------------------------------
@@ -408,7 +420,7 @@ endif
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/dbg_adb_root.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dbg_adb_root.rc
 
-# ADB TCP para diagnÃ³stico post-boot
+# ADB TCP para diagnÃƒÆ’Ã‚Â³stico post-boot
 PRODUCT_SYSTEM_PROPERTIES += \
     $(LOCAL_PATH)/system.prop
 
