@@ -5,4 +5,4 @@ allow hal_memtrack_default debugfs_mali:file r_file_perms;
 
 # FIX-069: hal_memtrack_default necesita leer debugfs:s0
 # para inicializar el tracking de memoria de GPU.
-allow hal_memtrack_default debugfs:s0 file r_file_perms;
+allow hal_memtrack_default debugfs:file r_file_perms;
