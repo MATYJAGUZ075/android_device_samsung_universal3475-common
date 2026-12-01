@@ -27,7 +27,7 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
-# Bluetooth — HAL HIDL 1.0 custom del common (enfoque Exynos7420).
+# Bluetooth â€” HAL HIDL 1.0 custom del common (enfoque Exynos7420).
 # libbt-vendor no se declara en PRODUCT_PACKAGES: no es un modulo de AOSP que
 # nos sirva aqui, sino la libreria de transporte HCI real, que se instala
 # como blob vendor. El impl.3475 la abre por soname en runtime
@@ -60,9 +60,9 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl \
     android.hardware.drm@1.0-service \
     android.hardware.drm-service.clearkey
-# Flat device tree for boot image — FIX-027: dtbhtoolExynos retirado de
+# Flat device tree for boot image â€” FIX-027: dtbhtoolExynos retirado de
 # HOST_PACKAGES: su fuente (system/tools/dtbtool) fue eliminada de
-# lineage-20.0 (404 verificado) y solo se definía bajo BUILD_TINY_ANDROID.
+# lineage-20.0 (404 verificado) y solo se definÃ­a bajo BUILD_TINY_ANDROID.
 # PENDIENTE separado: portar dtbtool/prebuilt para generar dt.img en bacon
 # (BOARD_CUSTOM_BOOTIMG_MK sigue activo en BoardConfigCommon.mk).
 # GPS
@@ -72,8 +72,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gps/gps.conf:system/etc/gps.conf \
     $(LOCAL_PATH)/configs/gps/gps.xml:system/etc/gps.xml
-# Graphics — stack SLSI exynos5 legacy con adapters (receta 7420).
-# TODO(fase 2): validar compilación contra hardware/samsung_slsi actualizado.
+# Graphics â€” stack SLSI exynos5 legacy con adapters (receta 7420).
+# TODO(fase 2): validar compilaciÃ³n contra hardware/samsung_slsi actualizado.
 PRODUCT_PACKAGES += \
     libion \
     libfimg \
@@ -87,14 +87,14 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
     android.hardware.health@2.1-service
 # Keymaster 3.0 + keystore TEE (blobs mobicore intactos)
-# FIX-049: keystore.exynos7570 deshabilitado — libkeymaster/ver0 usa headers
+# FIX-049: keystore.exynos7570 deshabilitado â€” libkeymaster/ver0 usa headers
 # legacy de Android 6-7 inexistentes en lineage-20.0.
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
-# Lights — FIX-024: android.hardware.light@2.0-service.samsung NO existe en
-# hardware/samsung lineage-20 (sin dir lights). LIMITACIÓN: sin HAL de lights
-# hasta portar/crear uno (no crítico para boot).
+# Lights â€” FIX-024: android.hardware.light@2.0-service.samsung NO existe en
+# hardware/samsung lineage-20 (sin dir lights). LIMITACIÃ“N: sin HAL de lights
+# hasta portar/crear uno (no crÃ­tico para boot).
 # Media
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
@@ -116,12 +116,12 @@ PRODUCT_PACKAGES += \
     mcDriverDaemon \
     libMcClient \
     libMcRegistry
-# Power — FIX-035: esto SÍ era crítico para boot, contra lo que decía el
+# Power â€” FIX-035: esto SÃ era crÃ­tico para boot, contra lo que decÃ­a el
 # comentario anterior de FIX-024.
 #
-# El manifest declaraba android.hardware.power@1.0 (HIDL) pero no había ningún
+# El manifest declaraba android.hardware.power@1.0 (HIDL) pero no habÃ­a ningÃºn
 # HAL: power@1.0-service.exynos no existe en LOS20. Con el manifest declarando
-# el HAL y sin implementación, PowerManagerService.nativeInit() se quedaba
+# el HAL y sin implementaciÃ³n, PowerManagerService.nativeInit() se quedaba
 # esperando para siempre. Medido en el ANR de system_server:
 #
 #   #05 android::hardware::details::Waiter::wait(bool)
@@ -131,11 +131,11 @@ PRODUCT_PACKAGES += \
 #   at com.android.server.power.PowerManagerService.nativeInit(Native method)
 #
 # -> Watchdog WAITED_HALF -> ANR -> reinicio de zygote, en bucle. El sistema
-# nunca llegaba a boot_completed y se quedaba en la animación de arranque.
+# nunca llegaba a boot_completed y se quedaba en la animaciÃ³n de arranque.
 #
-# Solución: el HAL de power AIDL de Samsung, que sí existe en la rama lineage-20
+# SoluciÃ³n: el HAL de power AIDL de Samsung, que sÃ­ existe en la rama lineage-20
 # de hardware/samsung (aidl/power-libperfmgr). Trae su propio fragment VINTF
-# con override="true", que sustituye la declaración HIDL.
+# con override="true", que sustituye la declaraciÃ³n HIDL.
 # NO se anade android.hardware.power-service.samsung-libperfmgr.
 # Se descarto tras verificar que es inconstruible en A13: su Android.bp declara
 #   shared_libs: [... "libperfmgr" "pixel-power-ext-V1-ndk"]
@@ -165,6 +165,38 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
+# Radio — rild legacy con HIDL IRadio 1.0 sobre el blob libsec-ril.so (tss310).
+#
+# FIX-061: el bloque RIL se habia neutralizado en el port a T ("fase 5") y sin
+# el el telefono arranca sin radio: rild corre pero nadie registra
+# android.hardware.radio@1.0::IRadio/slot1 (el rild.rc de AOSP no crea los
+# sockets que el blob de Samsung espera, y el manifest declaraba 1.1 mientras
+# libril registra 1.0), asi que RILJ no puede hablar con el modem y la app de
+# telefono entra en ANR. Ademas gpsd recibe el NMEA via RIL: libsecril-client
+# se conecta al socket /dev/socket/rild, sin el no hay fixes.
+#
+# rild + libril (hardware/samsung lineage-20; libril se construye por
+# BOARD_PROVIDES_LIBRIL=true + BOARD_MODEM_TYPE=tss310) exponen IRadio 1.0.
+# cbd se instala como blob de vendor/samsung y no necesita modulo.
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-full \
+    libsecril-client \
+    modemloader \
+    libxml2 \
+    rild \
+    libril \
+    libreference-ril \
+    libsecril-client-sap \
+    android.hardware.radio@1.1 \
+    android.hardware.radio.deprecated@1.0
+
+# rild.rc propio (no el de AOSP): crea los sockets rild/rild-debug/sap_uim_socket1
+# que libsec-ril.so y libsecril-client usan, y arranca rild con -c 1 -l.
+# El override sobre el rc de AOSP (mismo destino) es el mismo que usaba el
+# arbol de 17.1.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/rild.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/rild.rc
+
 # ramdisk
 PRODUCT_PACKAGES += \
     init.power.rc \
@@ -220,14 +252,14 @@ PRODUCT_PACKAGES += \
 # RT_HDR, METERING_CENTER, DYNAMIC_RANGE_CONTROL, PIXEL_FORMAT_YUV420SP_NV21,
 # EFFECT_CARTOONIZE, ...). Sin el, el blob de camara no puede resolverlas.
 # Siguen fuera libexynoscamera_shim y libui_shim: siguen sin fuente.
-# FIX-022: libstdc++ ya NO es shim propio — bionic/libc de lineage-20.0
+# FIX-022: libstdc++ ya NO es shim propio â€” bionic/libc de lineage-20.0
 # define cc_library "libstdc++" (vendor_available) con new.cpp,
 # __cxa_guard.cpp y __cxa_pure_virtual.cpp: cubre operadores, pure_virtual Y
 # guards que los blobs legacy necesitan (sensors/camera/sec-ril).
-# FIX-021: libhardware_legacy ya NO es shim propio — LineageOS lineage-20.0
+# FIX-021: libhardware_legacy ya NO es shim propio â€” LineageOS lineage-20.0
 # mantiene hardware/libhardware_legacy (cc_library_shared vendor_available+VNDK)
-# con las mismas acquire/release_wake_lock que gpsd consume (auditoría UND
-# FIX-008). El PRODUCT_PACKAGES de abajo instala ahora el módulo upstream.
+# con las mismas acquire/release_wake_lock que gpsd consume (auditorÃ­a UND
+# FIX-008). El PRODUCT_PACKAGES de abajo instala ahora el mÃ³dulo upstream.
 # FIX-020: libhidltransport eliminada del BT HAL (fusionada en libhidlbase en R).
 # Dependencias del blob de camara.
 #
@@ -261,7 +293,7 @@ PRODUCT_COPY_FILES += \
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic
-# Wi-Fi — bcmdhd (driver NL80211 en kernel) + supplicant/hostapd.
+# Wi-Fi â€” bcmdhd (driver NL80211 en kernel) + supplicant/hostapd.
 # FIX-017: los modulos del HAL wifi@1.0 no viven en hardware/interfaces LOS20
 # sino en hardware/lineage/interfaces (wifi/1.0-legacy). En nuestro fork se
 # restauran aplicando patches/hardware-lineage-interfaces/*.patch (fase P1).
@@ -318,8 +350,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 #   - configstore (eliminado en A12; usar disable_configstore si hace falta)
 #   - renderscript HAL (deprecado en T)
 #   - textclassifier.bundle1
-#   - vendor.lineage.trust@1.0-service (retirado del árbol Lineage reciente;
-#     la entrada VINTF correspondiente quedó marcada TODO en manifest.xml)
+#   - vendor.lineage.trust@1.0-service (retirado del Ã¡rbol Lineage reciente;
+#     la entrada VINTF correspondiente quedÃ³ marcada TODO en manifest.xml)
 #   - tv.input
 #   - audio_policy.conf (formato muerto en T)
 # call Samsung LSI board support package
@@ -330,7 +362,7 @@ $(call inherit-product, vendor/samsung/universal3475-common/universal3475-common
 # Placeholder /cpefs para e2fsdroid (target_files/system.img): el dir debe
 # existir en el staging de SYSTEM para que aplique el selabel de config.fs
 # ([cpefs/] 0771 system:radio). En runtime queda tapado por el mount de la
-# partición CPEFS (fstab.universal3475). Archivo vacío: sin contenido EFS real.
+# particiÃ³n CPEFS (fstab.universal3475). Archivo vacÃ­o: sin contenido EFS real.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/cpefs.placeholder:system/cpefs/.placeholder
 # ---------------------------------------------------------------------------
@@ -376,7 +408,7 @@ endif
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/dbg_adb_root.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dbg_adb_root.rc
 
-# ADB TCP para diagnóstico post-boot
+# ADB TCP para diagnÃ³stico post-boot
 PRODUCT_SYSTEM_PROPERTIES += \
     $(LOCAL_PATH)/system.prop
 
