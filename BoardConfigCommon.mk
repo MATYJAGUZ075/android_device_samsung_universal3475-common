@@ -211,7 +211,10 @@ TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/ramdisk/etc/fstab.universal3475
 # Estructura LOS20: policies del device en sepolicy/vendor.
 # TODO(fase 3+): nuncaallows de plataforma 33 sin resolver — durante el porte
 # se permite ignorarlos (mismo enfoque que Exynos7420) hasta endurecer.
-BOARD_VENDOR_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy/vendor
+# FIX-056: en contexto BoardConfig $(LOCAL_PATH) es build/make/core, por lo que
+# la ruta quedaba vacia y A13 la descartaba en silencio (wildcard). Usar ruta
+# absoluta desde la raiz del arbol.
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/universal3475-common/sepolicy/vendor
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Soong namespaces
