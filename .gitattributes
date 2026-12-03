@@ -1,0 +1,3 @@
+# checkpolicy (system/sepolicy) no acepta CRLF: los .te deben quedar en LF
+# aunque se clonen desde Windows con core.autocrlf=true.
+*.te text eol=lf
