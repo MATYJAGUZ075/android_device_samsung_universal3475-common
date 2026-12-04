@@ -52,6 +52,8 @@ type sysfs_sswap, sysfs_type, fs_type, mlstrustedobject;
 type debugfs_mali, fs_type, debugfs_type;
 
 # cgroup2 bpf filesystem (Android 13+ kernel 3.10 compat)
+# cgroup_type attribute must be declared before use
+attribute cgroup_type;
 type cg2_bpf, fs_type, cgroup_type;
 
 ### data types
