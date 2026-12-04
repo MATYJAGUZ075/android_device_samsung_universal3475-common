@@ -34,10 +34,6 @@ type knox_device, dev_type;
 # GPS
 type gps_device, dev_type;
 
-# GPU / Mali
-type gpu_device, dev_type;
-type mali_device, dev_type;
-
 # ION
 type ion_device, dev_type;
 
