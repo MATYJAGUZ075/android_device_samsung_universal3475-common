@@ -1,0 +1,15 @@
+#### bpf_loader
+#
+type bpf_loader, domain;
+type bpf_loader_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(bpf_loader)
+
+allow bpf_loader proc:file r_file_perms;
+allow bpf_loader self:capability { bpf net_admin net_raw };
+allow bpf_loader bpf_device:chr_file rw_file_perms;
+allow bpf_loader cgroup:dir { search add_name remove_name };
+allow bpf_loader cgroup:file { read write };
+
+# load .ko modules
+allow bpf_loader self:capability sys_module;

@@ -5,3 +5,18 @@ allow hal_graphics_composer_default sysfs_graphics:file rw_file_perms;
 # uevent socket
 allow hal_graphics_composer_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 
+# ION / gralloc / Mali GPU
+allow hal_graphics_composer_default ion_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default gpu_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default mali_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default graphics_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default dma_heap:chr_file rw_file_perms;
+
+# hwcomposer service
+allow hal_graphics_composer_default hwservicemanager:binder { call transfer };
+allow hal_graphics_composer_default hwbinder_device:chr_file rw_file_perms;
+
+# SurfaceFlinger
+allow hal_graphics_composer_default surfacefligner:fd use;
+allow hal_graphics_composer_default surfacefligner:fifo_file rw_file_perms;
+

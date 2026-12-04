@@ -6,5 +6,19 @@ type modemloader_exec, exec_type, file_type, vendor_file_type;
 init_daemon_domain(modemloader)
 
 allow modemloader proc:file r_file_perms;
+allow modemloader self:capability { sys_nice setuid setgid };
+allow modemloader kernel:system syslog_read;
+allow modemloader cgroup:dir create_dir_perms;
+allow modemloader mif_device:chr_file rw_file_perms;
+allow modemloader radio_device:chr_file rw_file_perms;
+allow modemloader block_device:dir r_dir_perms;
+allow modemloader radio_block_device:blk_file r_file_perms;
+allow modemloader efs_file:dir r_dir_perms;
+allow modemloader bin_nv_data_efs_file:file rw_file_perms;
+allow modemloader proc_dt_firmware:dir search;
+allow modemloader proc_dt_firmware:file { open read };
+allow modemloader proc_cmdline:file r_file_perms;
 
 set_prop(modemloader, modemloader_prop)
+set_prop(modemloader, radio_prop)
+set_prop(modemloader, cpboot-daemon_prop)

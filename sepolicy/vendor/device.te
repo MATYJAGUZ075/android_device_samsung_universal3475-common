@@ -33,3 +33,23 @@ type knox_device, dev_type;
 
 # GPS
 type gps_device, dev_type;
+
+# GPU / Mali
+type gpu_device, dev_type;
+type mali_device, dev_type;
+
+# ION
+type ion_device, dev_type;
+
+# Graphics
+type graphics_device, dev_type;
+
+# BPF / tethering
+type bpf_device, dev_type;
+type bpf_loader, domain;
+type bpf_loader_exec, exec_type, file_type, vendor_file_type;
+
+# WiFi / dhd driver
+type wlan_device, dev_type;
+type wpa_socket, socket_type;
+type wpa_data_file, file_type;

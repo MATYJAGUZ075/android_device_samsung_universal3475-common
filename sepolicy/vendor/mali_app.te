@@ -1,3 +1,12 @@
 # FIX-056: apps con acceso al driver Mali leen debugfs (igual que LOS19)
 allow appdomain debugfs_mali:dir r_dir_perms;
 allow appdomain debugfs_mali:file r_file_perms;
+
+# Mali GPU driver access for apps and system_server
+allow appdomain mali_device:chr_file rw_file_perms;
+allow appdomain gpu_device:chr_file rw_file_perms;
+allow appdomain ion_device:chr_file rw_file_perms;
+
+allow system_server mali_device:chr_file rw_file_perms;
+allow system_server gpu_device:chr_file rw_file_perms;
+allow system_server ion_device:chr_file rw_file_perms;

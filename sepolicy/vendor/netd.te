@@ -2,3 +2,18 @@ allow netd self:capability sys_module;
 allow netd gpsd:fd use;
 allow netd gpsd:udp_socket rw_socket_perms;
 allow netd gpsd:tcp_socket rw_socket_perms;
+
+# Tethering / BPF
+allow netd bpf_device:chr_file rw_file_perms;
+allow netd bpf_loader:fd use;
+allow netd bpf_loader:fifo_file rw_file_perms;
+allow netd self:capability { bpf net_admin net_raw };
+allow netd cgroup:dir { search add_name remove_name };
+allow netd cgroup:file { read write };
+allow netd netlink_generic_socket:create_socket_perms;
+allow netd netlink_route_socket:create_socket_perms;
+allow netd iptun_device:chr_file rw_file_perms;
+
+# WiFi tethering
+allow netd hal_wifi_default:binder { call transfer };
+allow netd wlan_device:chr_file rw_file_perms;

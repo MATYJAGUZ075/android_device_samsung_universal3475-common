@@ -2,3 +2,13 @@
 # para que trigger_perfett y otras apps del sistema puedan acceder
 # a servicios de medios sin denegaciones de sepolicy.
 allow platform_app mediaserver_exec:file r_file_perms;
+
+# GPU / graphics access for platform apps
+allow platform_app gpu_device:chr_file rw_file_perms;
+allow platform_app mali_device:chr_file rw_file_perms;
+allow platform_app ion_device:chr_file rw_file_perms;
+allow platform_app graphics_device:chr_file rw_file_perms;
+
+# Camera access
+allow platform_app hal_camera_default:binder { call transfer };
+allow platform_app camera_device:chr_file rw_file_perms;

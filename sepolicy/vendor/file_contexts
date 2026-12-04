@@ -2,6 +2,7 @@
 # Devices
 #
 /dev/mali[0-9]*              u:object_r:gpu_device:s0
+/dev/mali                    u:object_r:mali_device:s0
 
 /dev/bcm2079x                u:object_r:nfc_device:s0
 /dev/sec-nfc                 u:object_r:nfc_device:s0
@@ -61,6 +62,17 @@
 
 # Knox status
 /dev/knox_kap                u:object_r:knox_device:s0
+
+# BPF / tethering
+/dev/bpf                     u:object_r:bpf_device:s0
+
+# WiFi / dhd driver
+/dev/wlan[0-9]*              u:object_r:wlan_device:s0
+/dev/socket/wpa_.*           u:object_r:wpa_socket:s0
+
+# ION / GPU
+/dev/ion                     u:object_r:ion_device:s0
+/dev/graphics/fb[0-9]*       u:object_r:graphics_device:s0
 
 ####################################
 # efs files
@@ -172,3 +184,4 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.samsung u:object_r:hal_fingerprint_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.0-service\.exynos                u:object_r:hal_power_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software         u:object_r:hal_gatekeeper_default_exec:s0
+/(vendor|system/vendor)/bin/bpf_loader          u:object_r:bpf_loader_exec:s0

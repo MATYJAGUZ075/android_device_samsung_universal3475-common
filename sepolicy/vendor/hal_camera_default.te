@@ -18,3 +18,12 @@ allow hal_camera_default ion_device:chr_file rw_file_perms;
 allow hal_camera_default mediaserver_exec:file r_file_perms;
 allow hal_camera_default sysfs:file r_file_perms;
 allow hal_camera_default sysfs:dir r_dir_perms;
+
+# FIMC-IS / camera sensors (SR200 front, S5K4EC rear)
+allow hal_camera_default fimc_is_device:chr_file rw_file_perms;
+allow hal_camera_default camera_device:chr_file rw_file_perms;
+allow hal_camera_default m2m_device:chr_file rw_file_perms;
+
+# GPU/ION for camera processing
+allow hal_camera_default mali_device:chr_file rw_file_perms;
+allow hal_camera_default gpu_device:chr_file rw_file_perms;
