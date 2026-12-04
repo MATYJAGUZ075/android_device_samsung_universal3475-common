@@ -34,9 +34,6 @@ type knox_device, dev_type;
 # GPS
 type gps_device, dev_type;
 
-# ION
-type ion_device, dev_type;
-
 # Graphics
 type graphics_device, dev_type;
 
