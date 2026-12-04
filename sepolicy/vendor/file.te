@@ -51,5 +51,8 @@ type sysfs_sswap, sysfs_type, fs_type, mlstrustedobject;
 # debugfs de Mali (memtrack)
 type debugfs_mali, fs_type, debugfs_type;
 
+# cgroup2 bpf filesystem (Android 13+ kernel 3.10 compat)
+type cg2_bpf, fs_type, cgroup_type;
+
 ### data types
 type display_vendor_data_file, file_type, data_file_type;

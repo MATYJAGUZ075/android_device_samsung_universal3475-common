@@ -1,1 +1,4 @@
 dontaudit zygote proc_cmdline:file r_file_perms;
+
+# Allow zygote to write to cgroup2 bpf filesystem (Android 13 kernel 3.10 compat)
+allow zygote cg2_bpf:dir { write add_name remove_name };
