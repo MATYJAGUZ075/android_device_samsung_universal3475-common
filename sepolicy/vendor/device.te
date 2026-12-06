@@ -34,12 +34,6 @@ type knox_device, dev_type;
 # GPS
 type gps_device, dev_type;
 
-# ION
-type ion_device, dev_type;
-
-# Graphics
-type graphics_device, dev_type;
-
 # BPF / tethering
 type bpf_device, dev_type;
 type bpf_loader, domain;
