@@ -5,7 +5,6 @@ allow platform_app mediaserver_exec:file r_file_perms;
 
 # GPU / graphics access for platform apps
 allow platform_app gpu_device:chr_file rw_file_perms;
-allow platform_app mali_device:chr_file rw_file_perms;
 allow platform_app ion_device:chr_file rw_file_perms;
 allow platform_app graphics_device:chr_file rw_file_perms;
 
