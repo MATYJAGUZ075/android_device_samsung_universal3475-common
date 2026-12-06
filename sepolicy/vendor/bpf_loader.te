@@ -1,7 +1,5 @@
 #### bpf_loader
 #
-type bpf_loader, domain;
-type bpf_loader_exec, exec_type, file_type, vendor_file_type;
 
 init_daemon_domain(bpf_loader)
 
