@@ -35,6 +35,4 @@ type knox_device, dev_type;
 type gps_device, dev_type;
 
 # WiFi / dhd driver
-type wlan_device, dev_type;
-type wpa_socket, socket_type;
 type wpa_data_file, file_type;
