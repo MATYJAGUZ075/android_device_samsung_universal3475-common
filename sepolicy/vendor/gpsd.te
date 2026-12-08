@@ -21,7 +21,7 @@ type_transition gpsd gps_data_file:sock_file gps_socket;
 allow gpsd dnsproxyd_socket:sock_file write;
 allow gpsd fwmarkd_socket:sock_file write;
 allow gpsd gps_socket:sock_file create_file_perms;
-allow gpsd self:udp_socket create_socket_perms;
+allow gpsd self:udp_socket { create ioctl read getattr write setattr lock append bind connect getopt setopt shutdown };
 
 # sysfs_gps
 allow gpsd sysfs_gps:dir search;
@@ -42,7 +42,7 @@ allow gpsd mif_device:chr_file r_file_perms;
 
 # TCP sockets
 allow gpsd port:tcp_socket { name_connect name_bind };
-allow gpsd self:tcp_socket create_socket_perms;
+allow gpsd self:tcp_socket { create ioctl read getattr write setattr lock append bind connect getopt setopt shutdown };
 allow gpsd node:tcp_socket node_bind;
 
 # sec sysfs files
@@ -50,3 +50,4 @@ allow gpsd node:tcp_socket node_bind;
 
 # hwservicemanager ready prop
 allow gpsd hwservicemanager:binder call;
+
