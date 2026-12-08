@@ -1,7 +1,7 @@
 #### bpf_loader
 #
 
-init_daemon_domain(bpf_loader)
+type bpf_loader, domain, coredomain;
 
 allow bpf_loader proc:file r_file_perms;
 allow bpf_loader self:capability { bpf net_admin net_raw };
