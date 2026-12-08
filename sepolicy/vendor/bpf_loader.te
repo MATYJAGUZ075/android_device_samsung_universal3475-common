@@ -5,7 +5,6 @@ type bpf_loader, domain, coredomain;
 
 allow bpf_loader proc:file r_file_perms;
 allow bpf_loader self:capability { net_admin net_raw };
-allow bpf_loader bpf_device:chr_file rw_file_perms;
 allow bpf_loader cgroup:dir { search add_name remove_name };
 allow bpf_loader cgroup:file { read write };
 
