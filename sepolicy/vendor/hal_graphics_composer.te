@@ -15,6 +15,6 @@ allow hal_graphics_composer_default hwservicemanager:binder { call transfer };
 allow hal_graphics_composer_default hwbinder_device:chr_file rw_file_perms;
 
 # SurfaceFlinger
-allow hal_graphics_composer_default surfacefligner:fd use;
-allow hal_graphics_composer_default surfacefligner:fifo_file rw_file_perms;
+allow hal_graphics_composer_default surfaceflinger:fd use;
+allow hal_graphics_composer_default surfaceflinger:fifo_file rw_file_perms;
 
