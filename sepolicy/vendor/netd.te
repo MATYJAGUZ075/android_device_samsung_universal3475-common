@@ -10,8 +10,8 @@ allow netd bpf_loader:fifo_file rw_file_perms;
 allow netd self:capability { bpf net_admin net_raw };
 allow netd cgroup:dir { search add_name remove_name };
 allow netd cgroup:file { read write };
-allow netd netlink_generic_socket:create_socket_perms;
-allow netd netlink_route_socket:create_socket_perms;
+allow netd netlink_generic_socket:{ create ioctl read getattr write setattr lock append bind connect getopt setopt shutdown };
+allow netd netlink_route_socket:{ create ioctl read getattr write setattr lock append bind connect getopt setopt shutdown };
 allow netd iptun_device:chr_file rw_file_perms;
 
 # WiFi tethering
