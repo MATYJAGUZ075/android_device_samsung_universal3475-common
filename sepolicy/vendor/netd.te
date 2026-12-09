@@ -4,7 +4,6 @@ allow netd gpsd:udp_socket rw_socket_perms;
 allow netd gpsd:tcp_socket rw_socket_perms;
 
 # Tethering / BPF
-allow netd bpf_device:chr_file rw_file_perms;
 allow netd bpf_loader:fd use;
 allow netd bpf_loader:fifo_file rw_file_perms;
 allow netd self:capability { net_admin net_raw };
@@ -16,4 +15,5 @@ allow netd iptun_device:chr_file rw_file_perms;
 
 # WiFi tethering
 allow netd hal_wifi_default:binder { call transfer };
+
 
