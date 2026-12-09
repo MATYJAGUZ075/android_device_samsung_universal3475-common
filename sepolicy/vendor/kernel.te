@@ -4,7 +4,6 @@ allow kernel self:capability { chown mknod };
 allow kernel emmcblk_device:blk_file r_file_perms;
 
 # /sys/devices/system/cpu/cpu[0-9]/cpufreq/*
-allow kernel sysfs_devices_system_cpu:file setattr;
 
 # /efs contents
 allow kernel { app_efs_file battery_efs_file efs_file sensor_efs_file }:dir r_dir_perms;
@@ -20,3 +19,4 @@ allow kernel wifi_data_file:file rw_file_perms;
 allow kernel tmpfs:dir search;
 
 allow kernel self:capability sys_module;
+
