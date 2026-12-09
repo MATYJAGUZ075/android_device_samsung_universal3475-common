@@ -48,7 +48,6 @@ type sysfs_jack, sysfs_type, fs_type, mlstrustedobject;
 type sysfs_v4l, sysfs_type, fs_type, mlstrustedobject;
 type sysfs_sswap, sysfs_type, fs_type, mlstrustedobject;
 
-type sysfs_android_usb, fs_type, sysfs_type, mlstrustedobject;
 type sysfs_bluetooth_writable, fs_type, sysfs_type, mlstrustedobject;
 type sysfs_devices_system_cpu, fs_type, sysfs_type, mlstrustedobject;
 type sysfs_ion, fs_type, sysfs_type, mlstrustedobject;
@@ -66,4 +65,5 @@ type cg2_bpf, fs_type, cgroup_type;
 
 ### data types
 type display_vendor_data_file, file_type, data_file_type;
+
 
