@@ -22,10 +22,9 @@ allow wifiloader wifi_efs_file:file r_file_perms;
 allow wifiloader self:capability { chown sys_module };
 
 # dhd driver /dev/wlan0
-allow wifiloader wlan_device:chr_file rw_file_perms;
 allow wifiloader sysfs_wlan:dir search;
 allow wifiloader sysfs_wlan:file rw_file_perms;
 
 # wpa_supplicant sockets
-allow wifiloader wpa_socket:unix_stream_socket { connectto rw_stream_socket_perms };
 allow wifiloader wpa_data_file:file rw_file_perms;
+

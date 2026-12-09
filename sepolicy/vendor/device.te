@@ -1,9 +1,6 @@
 # /dev/ttySAC3
 type bluetooth_device, dev_type;
 
-# WiFi
-type wlan_device, dev_type;
-type wpa_socket, file_type;
 
 # /dev/block/mmcblk0p[0-9] (/dev/mbin0)
 type emmcblk_device, file_type;
@@ -37,4 +34,5 @@ type knox_device, dev_type;
 
 # GPS
 type gps_device, dev_type;
+
 

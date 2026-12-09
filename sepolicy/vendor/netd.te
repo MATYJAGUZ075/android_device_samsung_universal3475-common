@@ -16,4 +16,4 @@ allow netd iptun_device:chr_file rw_file_perms;
 
 # WiFi tethering
 allow netd hal_wifi_default:binder { call transfer };
-allow netd wlan_device:chr_file rw_file_perms;
+
