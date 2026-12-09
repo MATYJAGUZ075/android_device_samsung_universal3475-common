@@ -66,7 +66,6 @@ allow init sswap_device:blk_file write;
 allow init sysfs_sswap:file { open write };
 
 # Block device sysfs
-allow init sysfs_block:file rw_file_perms;
 
 # Audio Jack
 allow init sysfs_jack:file setattr;
@@ -96,3 +95,4 @@ allow init proc_sec:file { rw_file_perms setattr };
 
 # Sockets
 allow init socket_device:sock_file { read write getattr setattr create unlink };
+
