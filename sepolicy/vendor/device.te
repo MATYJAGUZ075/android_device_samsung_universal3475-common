@@ -1,4 +1,6 @@
 # /dev/ttySAC3
+type bpf_device, dev_type;
+type wlan_device, dev_type;
 type iptun_device, dev_type;
 type bluetooth_device, dev_type;
 
@@ -35,6 +37,7 @@ type knox_device, dev_type;
 
 # GPS
 type gps_device, dev_type;
+
 
 
 
