@@ -8,6 +8,7 @@ allow hal_wifi_default wifi_data_file:file r_file_perms;
 allow hal_wifi_default sysfs_wifi:file write;
 
 # dhd driver / wpa_supplicant
+allow hal_wifi_default wlan_device:chr_file rw_file_perms;
 allow hal_wifi_default sysfs_wlan:dir search;
 allow hal_wifi_default sysfs_wlan:file rw_file_perms;
 allow hal_wifi_default wpa_data_file:file rw_file_perms;
@@ -15,4 +16,5 @@ allow hal_wifi_default wpa_data_file:file rw_file_perms;
 # Netd tethering
 allow hal_wifi_default netd:binder { call transfer };
 allow hal_wifi_default netd:fd use;
+
 
