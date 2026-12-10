@@ -18,3 +18,7 @@ allow hal_graphics_composer_default hwbinder_device:chr_file rw_file_perms;
 allow hal_graphics_composer_default surfaceflinger:fd use;
 allow hal_graphics_composer_default surfaceflinger:fifo_file rw_file_perms;
 
+# FIX-060 (restaurado): debugfs del driver Mali para HWC/MPP
+allow hal_graphics_composer_default debugfs_mali:dir r_dir_perms;
+allow hal_graphics_composer_default debugfs_mali:file rw_file_perms;
+

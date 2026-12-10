@@ -3,3 +3,12 @@ allow mediacodec system_file:dir r_dir_perms;
 
 # /sys/class/video4linux/*
 r_dir_file(mediacodec, sysfs_v4l);
+
+# FIX-061 (restaurado): el HAL OMX de Samsung lee el nombre del codec en el
+# sysfs del driver MFC (/sys/devices/12c30000.mfc0/video4linux/videoN/name).
+allow mediacodec sysfs:file r_file_perms;
+allow mediacodec sysfs:dir r_dir_perms;
+
+# Permisos explicitos sobre sysfs_v4l etiquetado en genfs_contexts
+allow mediacodec sysfs_v4l:file r_file_perms;
+allow mediacodec sysfs_v4l:dir r_dir_perms;
