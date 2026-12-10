@@ -218,7 +218,15 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/universal3475-common/sepolicy/vendo
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Soong namespaces
-PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
+# hardware/samsung: FIX-026/N2. El modulo vendor.lineage.touch@1.0-service.samsung
+# vive en hardware/samsung/hidl/touch/Android.bp. En LOS20 Soong analiza el
+# bp pero no lo emite al late-mk si su directorio no esta en un namespace
+# registrado (forensica runs 32665631574/32662285949: 0 menciones vs 32 de
+# composer). Mismo arreglo que android_device_samsung_msm8974-common en
+# lineage-20.0, que si registra hardware/samsung y el modulo se emite.
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH) \
+    hardware/samsung
 
 # Shim
 # TARGET_LD_SHIM_LIBS es una TABLA DE REMAPEO con formato Oreo "original|shim"
