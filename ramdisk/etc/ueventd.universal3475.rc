@@ -144,8 +144,13 @@
 /sys/devices/system/cpu/cpu4/cpufreq/interactive    boostpulse_duration     0660    system  system
 /sys/devices/system/cpu/cpu4/cpufreq/interactive    io_is_busy              0660    system  system
 
-# Touch key enabled permissions
-/sys/class/input/input8 enabled 0664    system  system
+# Input device enabled nodes. On this kernel sec_touchkey is input1
+# and sec_touchscreen is input2 (older enumerations had the touchkey
+# at input8, which no longer exists), so match the class by glob
+# instead of a fixed index. The lineage touch HAL opens the
+# touchkey node for write in isSupported() at startup and only
+# registers IKeyDisabler when that succeeds.
+/sys/class/input/input* enabled 0664    system  system
 
 # Mali Device
 /sys/devices/11400000.mali  power_policy    0644    system  system

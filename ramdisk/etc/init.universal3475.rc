@@ -58,6 +58,19 @@ on boot
     # Allow to access debugfs
     chmod 755 /sys/kernel/debug
 
+    # Touchkey/touchscreen enabled nodes via class symlinks. The on fs
+    # chowns below miss these when the input devices register after
+    # the fs trigger (observed: nodes stay root:root 0644). The
+    # lineage touch HAL (class hal, started by this same trigger from
+    # the system init.rc queued after this file) opens the touchkey
+    # node for write in isSupported() and only registers IKeyDisabler
+    # on success; system_server then waits for it forever and boot
+    # never completes. Fix ownership here, before class_start hal.
+    chown system system /sys/class/sec/sec_touchkey/input/enabled
+    chmod 0660 /sys/class/sec/sec_touchkey/input/enabled
+    chown system system /sys/class/sec/tsp/input/enabled
+    chmod 0660 /sys/class/sec/tsp/input/enabled
+
     # Reset mDNIe scenario
     write /sys/class/mdnie/mdnie/scenario 0
 
