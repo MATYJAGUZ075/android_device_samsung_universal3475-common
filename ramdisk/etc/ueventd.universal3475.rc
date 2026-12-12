@@ -152,6 +152,18 @@
 # registers IKeyDisabler when that succeeds.
 /sys/class/input/input* enabled 0664    system  system
 
+# Bluetooth rfkill state. The rfkill device registers after the
+# "on boot" chown in init.universal3475.rc has already run, so the
+# node stayed root:root 0644 with the chip blocked (state 0). The
+# bluetooth HAL then fails to power the chip on (open of
+# /sys/class/rfkill/rfkill0/state returns EACCES), the HCI never
+# answers, firmware configuration overruns the stack module-start
+# timeout and com.android.bluetooth aborts starting the Btaa
+# module. Set ownership here so it applies whenever the node is
+# created.
+/sys/class/rfkill/rfkill0 state 0660 bluetooth bluetooth
+/sys/class/rfkill/rfkill0 type  0660 bluetooth bluetooth
+
 # Mali Device
 /sys/devices/11400000.mali  power_policy    0644    system  system
 /sys/devices/11400000.mali  dvfs_table      0644    radio   system
