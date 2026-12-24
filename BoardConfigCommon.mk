@@ -48,6 +48,13 @@ TARGET_CPU_VARIANT := cortex-a7
 # MALLOC_SVELTE es variable de BoardConfig, no de producto.
 MALLOC_SVELTE := true
 
+# HWUI performance (portado de LOS19.1)
+HWUI_COMPILE_FOR_PERF := true
+
+# Boot animation
+TARGET_BOOTANIMATION_PRELOAD := true
+TARGET_BOOTANIMATION_TEXTURE_CACHE := true
+
 # Modelo bootimg del J2 (FIX-028): el kernel compila zImage-dtb
 # (CONFIG_BUILD_ARM_APPENDED_DTB_IMAGE=y, defconfig:530) => los DTB van
 # DENTRO del zImage. No hay dt.img separado ni dtbtool (eliminado de
@@ -265,6 +272,8 @@ TARGET_LD_SHIM_LIBS += \
 # System properties comunes
 # FIX-032: $(LOCAL_PATH) en contexto BoardConfig = build/make/core
 TARGET_SYSTEM_PROP += device/samsung/universal3475-common/system.prop
+TARGET_SYSTEM_PROP += device/samsung/universal3475-common/system_go.prop
+TARGET_VENDOR_PROP += device/samsung/universal3475-common/vendor.prop
 
 # NOTA (eliminado respecto a 17.1):
 #   BOARD_SEPOLICY_DIRS / BOARD_SEPOLICY_VERS -> reemplazados por
