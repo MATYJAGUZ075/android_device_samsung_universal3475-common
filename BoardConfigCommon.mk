@@ -57,12 +57,13 @@ BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_IMAGE_NAME := zImage-dtb
+BOARD_KERNEL_IMAGE_NAME := zImage
 # FIX-034: recovery.img excedía la partición en ~446KB con gzip; xz reduce
 # el ramdisk sustancialmente (soporte nativo build/make core/Makefile:894).
 BOARD_RAMDISK_USE_XZ := true
 # BOARD_KERNEL_CMDLINE: el bootloader ignora el cmdline del boot.img
-BOARD_KERNEL_SEPARATED_DT := false
+BOARD_KERNEL_SEPARATED_DT := true
+TARGET_CUSTOM_DTBTOOL := dtbhtoolExynos
 BOARD_ROOT_EXTRA_FOLDERS += efs cpefs
 TARGET_FS_CONFIG_GEN := $(LOCAL_PATH)/config.fs
 

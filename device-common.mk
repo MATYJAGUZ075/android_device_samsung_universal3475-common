@@ -60,11 +60,8 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl \
     android.hardware.drm@1.0-service \
     android.hardware.drm-service.clearkey
-# Flat device tree for boot image ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIX-027: dtbhtoolExynos retirado de
-# HOST_PACKAGES: su fuente (system/tools/dtbtool) fue eliminada de
-# lineage-20.0 (404 verificado) y solo se definÃƒÆ’Ã‚Â­a bajo BUILD_TINY_ANDROID.
-# PENDIENTE separado: portar dtbtool/prebuilt para generar dt.img en bacon
-# (BOARD_CUSTOM_BOOTIMG_MK sigue activo en BoardConfigCommon.mk).
+# Flat device tree for boot image — dtbhtoolExynos restaurado desde lineage-19.1
+PRODUCT_HOST_PACKAGES += dtbhtoolExynos
 # GPS
 PRODUCT_PACKAGES += \
     android.hardware.gnss@1.0-impl \
