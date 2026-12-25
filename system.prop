@@ -1,7 +1,7 @@
 # ADB TCP para diagnóstico post-boot
-# ro.adb.secure NO se declara aqui a propósito.
+# ro.adb.secure NO se declara aquí a propósito.
 #
-# FIX-019 la puso en 0 y rompió el full build (run 37205240987):
+# FIX-019 la puso en 0 y rompió el full build (run 37212107939):
 #   FAILED: out/target/product/j2lte/system/build.prop
 #   error: found duplicate sysprop assignments:
 #     ro.adb.secure=0
@@ -21,18 +21,8 @@ persist.sys.usb.config=adb
 # Sin autorizacion RSA, adb no crea ~/.android/adbkey ni exige confirmacion, por
 # lo que tambien hay que dejar el pairing en modo "sin paternalidad".
 ro.adb.authenticate=0
-# Dalvik/Art (portado de LOS19.1)
-dalvik.vm.heapstartsize=8m
-dalvik.vm.heaptargetutilization=0.75
-dalvik.vm.heapminfree=2m
-dalvik.vm.heapmaxfree=8m
-
-# Dex2oat
-dalvik.vm.dex2oat-swap=true
-dalvik.vm.dex2oat-threads=2
-dalvik.vm.boot-dex2oat-threads=2
-dalvik.vm.image-dex2oat-threads=2
-
+# Dalvik/Art (portado de LOS19.1) — movidos a system_go.prop para evitar
+# duplicados con build system defaults (Android 13 agrega defaults propios).
 # HWC
 debug.sf.disable_backpressure=1
 debug.sf.latch_unsignaled=1
@@ -75,3 +65,9 @@ ro.boot.bootdevice=13540000.dwmmc0
 ro.adb.nonblocking_ffs=0
 persist.adb.nonblocking_ffs=0
 sys.usb.ffs.aio_compat=1
+
+# Dex2oat
+dalvik.vm.dex2oat-swap=true
+dalvik.vm.dex2oat-threads=2
+dalvik.vm.boot-dex2oat-threads=2
+dalvik.vm.image-dex2oat-threads=2
