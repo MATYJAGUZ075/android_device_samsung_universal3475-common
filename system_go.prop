@@ -10,11 +10,3 @@ ro.lmk.kill_heaviest_task=true
 
 # set threshold to filter unused apps
 pm.dexopt.downgrade_after_inactive_days=10
-
-# Default heap sizes. Allow up to 256m for large heaps.
-dalvik.vm.heapgrowthlimit=128m
-dalvik.vm.heapsize=256m
-dalvik.vm.heapstartsize=8m
-dalvik.vm.heaptargetutilization=0.75
-dalvik.vm.heapminfree=2m
-dalvik.vm.heapmaxfree=8m
