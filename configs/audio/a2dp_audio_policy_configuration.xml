@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- A2dp Audio HAL configuration for Samsung Exynos3475 (j2lte) -->
+<audioPolicyConfiguration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <modules>
+        <module name="a2dp" halVersion="1.0">
+            <attachedDevices>
+                <item>Bluetooth A2DP</item>
+            </attachedDevices>
+            <defaultOutputDevice>Bluetooth A2DP</defaultOutputDevice>
+
+            <mixPorts>
+                <!-- Playback(Output) Streams -->
+                <mixPort name="a2dp-out" role="source" flags="AUDIO_OUTPUT_FLAG_NONE">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100|48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO|AUDIO_CHANNEL_OUT_MONO"/>
+                </mixPort>
+                <!-- Capture(Input) Streams -->
+                <mixPort name="a2dp-in" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000|11025|16000|22050|44100|48000" channelMasks="AUDIO_CHANNEL_IN_MONO|AUDIO_CHANNEL_IN_STEREO"/>
+                </mixPort>
+            </mixPorts>
+
+            <devicePorts>
+                <!-- output devices declaration, i.e. Sink DEVICE PORT -->
+                <devicePort tagName="Bluetooth A2DP Out" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100|48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO|AUDIO_CHANNEL_OUT_MONO"/>
+                </devicePort>
+                <devicePort tagName="Bluetooth A2DP Headphones" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100|48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO|AUDIO_CHANNEL_OUT_MONO"/>
+                </devicePort>
+                <devicePort tagName="Bluetooth A2DP Speaker" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100|48000" channelMasks="AUDIO_CHANNEL_OUT_MONO"/>
+                </devicePort>
+
+                <!-- input devices declaration, i.e. source DEVICE PORT -->
+                <devicePort tagName="Bluetooth A2DP In" role="source" type="AUDIO_DEVICE_IN_BLUETOOTH_A2DP">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000|11025|16000|22050|44100|48000" channelMasks="AUDIO_CHANNEL_IN_MONO|AUDIO_CHANNEL_IN_STEREO"/>
+                </devicePort>
+            </devicePorts>
+
+            <routes>
+                <route sink="Bluetooth A2DP Out" type="mix"
+                       sources="a2dp-out"/>
+                <route sink="Bluetooth A2DP Headphones" type="mix"
+                       sources="a2dp-out"/>
+                <route sink="Bluetooth A2DP Speaker" type="mix"
+                       sources="a2dp-out"/>
+
+                <route sink="a2dp-in" type="mix"
+                       sources="Bluetooth A2DP In"/>
+            </routes>
+        </module>
+    </modules>
+</audioPolicyConfiguration>
