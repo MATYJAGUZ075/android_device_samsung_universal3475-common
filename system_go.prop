@@ -12,8 +12,9 @@ ro.lmk.kill_heaviest_task=true
 pm.dexopt.downgrade_after_inactive_days=10
 
 # Default heap sizes. Allow up to 256m for large heaps.
-dalvik.vm.heapgrowthlimit=128m
-dalvik.vm.heapsize=256m
+# NOTA: heapgrowthlimit y heapsize se definen tambien en PRODUCT_SYSTEM_DEFAULT_PROPERTIES
+# de device/samsung/j2lte/device.mk porque Android 13 establece defaults propios (96m/192m)
+# que sobrescriben TARGET_SYSTEM_PROP. Las props aqui se mantienen para referencia.
 dalvik.vm.heapstartsize=8m
 dalvik.vm.heaptargetutilization=0.75
 dalvik.vm.heapminfree=2m
