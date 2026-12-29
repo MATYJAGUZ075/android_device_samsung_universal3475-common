@@ -1,6 +1,7 @@
 #ifndef _HARDWARE_BT_AV_H
 #define _HARDWARE_BT_AV_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus

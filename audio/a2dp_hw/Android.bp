@@ -1,29 +1,22 @@
-// HAL A2DP legacy (protocolo de socket .a2dp_ctrl / .a2dp_data) para el
-// framework de A13.
-//
-// En LOS20 el modulo original (packages/modules/Bluetooth/system/audio_a2dp_hw)
-// va dentro del apex com.android.bluetooth, que no se monta en este ROM, asi
-// que el framework no encontraba ningun "audio.a2dp.default.so" y el modulo
-// "a2dp" de la politica de audio nunca se abria (sin salida de audio por
-// Bluetooth). El stack de BT de A13 sigue sirviendo el socket UIPC de control
-// en /data/misc/bluedroid/.a2dp_ctrl, asi que el HAL legacy sigue siendo
-// valido: se compila aqui como modulo de sistema y se instala en
+// HAL A2DP legacy para Android 13: copia del codigo ORIGINAL de
+// packages/modules/Bluetooth/system/audio_a2dp_hw (lineage-20.0).
+// El modulo original va dentro del apex com.android.bluetooth, que no se monta
+// en este ROM; aqui se compila como modulo de sistema y se instala en
 // /system/lib/hw/audio.a2dp.default.so.
-//
-// "stem" fija el nombre del fichero final (hw_get_module_by_class("audio",
-// "a2dp") busca audio.a2dp.default.so) sin chocar con el modulo del apex.
+// compat/ sustituye las pocas funciones de libosi que usa (libosi no esta
+// disponible fuera del apex).
 
-cc_library {
+cc_library_shared {
     name: "audio.a2dp.j2lte",
     stem: "audio.a2dp.default",
     relative_install_path: "hw",
     srcs: [
-        "audio_a2dp_hw.cpp",
-        "audio_a2dp_hw_utils.cpp",
-        "osi_compat.cpp",
+        "audio_a2dp_hw.cc",
+        "audio_a2dp_hw_utils.cc",
     ],
     local_include_dirs: [
         "include",
+        "compat",
     ],
     header_libs: [
         "libhardware_headers",
