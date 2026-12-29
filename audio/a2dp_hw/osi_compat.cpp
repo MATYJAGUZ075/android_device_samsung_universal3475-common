@@ -7,7 +7,7 @@
 
 #include <log/log.h>
 
-int osi_socket_local_client_connect(int fd, const char *path, int namespace, int type) {
+int osi_socket_local_client_connect(int fd, const char *path, int ns, int type) {
     struct sockaddr_un addr;
     memset(&addr, 0, sizeof(addr));
     addr.sun_family = AF_LOCAL;

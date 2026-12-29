@@ -167,10 +167,10 @@ static struct hw_module_methods_t hal_module_methods = {
     .open = adev_open,
 };
 
-struct a2dp_module HAL_MODULE_INFO_SYM = {
+struct hw_module_t HAL_MODULE_INFO_SYM = {
     .common = {
         .tag = HARDWARE_MODULE_TAG,
-        .module_api_version = AUDIO_MODULE_API_VERSION_2_0,
+        .module_api_version = AUDIO_MODULE_API_VERSION_1_0,
         .hal_api_version = HARDWARE_HAL_API_VERSION,
         .id = AUDIO_HARDWARE_MODULE_ID,
         .name = "A2DP HW HAL",
@@ -453,7 +453,7 @@ static int suspend_audio_datapath(struct a2dp_stream_common* common, bool standb
     return 0;
 }
 
-static int a2dp_open_ctrl_path(struct a2dp_stream_common* common) {
+static void a2dp_open_ctrl_path(struct a2dp_stream_common* common) {
     int i;
     if (common->ctrl_fd != AUDIO_SKT_DISCONNECTED) return;
     for (i = 0; i < CTRL_CHAN_RETRY_COUNT; i++) {
@@ -477,7 +477,7 @@ static ssize_t out_write(struct audio_stream_out* stream, const void* buffer,
 
     DEBUG("write %zu bytes (fd %d)", bytes, out->common.audio_fd);
 
-    std::lock_guard<std::recursive_mutex> lock(*out->common.mutex);
+    std::unique_lock<std::recursive_mutex> lock(*static_cast<std::recursive_mutex*>(out->common.mutex));
     if (out->common.state == AUDIO_A2DP_STATE_SUSPENDED ||
         out->common.state == AUDIO_A2DP_STATE_STOPPING) {
         DEBUG("stream suspended or closing");

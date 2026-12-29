@@ -39,6 +39,13 @@ typedef enum {
 
 struct a2dp_stream_common;
 
+int skt_connect(const char* path, size_t buffer_sz);
+int skt_disconnect(int fd);
+int skt_write(int fd, const void* p, size_t len);
+int skt_read(int fd, void* p, size_t len);
+int a2dp_command(struct a2dp_stream_common* common, int cmd);
+int check_a2dp_ready(struct a2dp_stream_common* common);
+
 struct a2dp_config {
     uint32_t rate;
     audio_channel_mask_t channel_mask;
